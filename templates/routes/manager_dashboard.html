@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Панель управления менеджера - Соловки{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Панель управления менеджера</h1>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0;">
+        <div style="background: white; padding: 2rem; border-radius: 8px; text-align: center;">
+            <h3>Всего маршрутов</h3>
+            <p style="font-size: 2rem; color: var(--aurora);">{{ total_routes }}</p>
+        </div>
+        <div style="background: white; padding: 2rem; border-radius: 8px; text-align: center;">
+            <h3>Активных маршрутов</h3>
+            <p style="font-size: 2rem; color: var(--aurora);">{{ active_routes }}</p>
+        </div>
+        <div style="background: white; padding: 2rem; border-radius: 8px; text-align: center;">
+            <h3>Точек маршрутов</h3>
+            <p style="font-size: 2rem; color: var(--aurora);">{{ total_waypoints }}</p>
+        </div>
+    </div>
+
+    <div style="background: white; padding: 2rem; border-radius: 8px; margin-top: 2rem;">
+        <h2>Быстрые действия</h2>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <a href="/admin/routes/route/add/" class="btn" style="width: auto;">Добавить маршрут</a>
+            <a href="/admin/routes/waypoint/add/" class="btn" style="width: auto;">Добавить точку</a>
+            <a href="/admin/" class="btn" style="width: auto;">Полная админка</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

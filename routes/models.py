@@ -257,3 +257,5 @@ class RouteImage(models.Model):
 
     def __str__(self):
         return f"Фото маршрута: {self.route.title}"
+
+from django.conf import settings

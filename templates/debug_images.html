@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Images</title>
+</head>
+<body>
+    <h1>Отладка изображений</h1>
+
+    {% for route in routes %}
+    <div style="border: 2px solid red; padding: 10px; margin: 10px;">
+        <h2>{{ route.title }}</h2>
+        <p>ID: {{ route.id }}</p>
+        <p>Route images count: {{ route.route_images.count }}</p>
+        <p>Waypoints count: {{ route.waypoints.count }}</p>
+
+        <h3>Route Images:</h3>
+        {% for image in route.route_images.all %}
+            <div>
+                <img src="{{ image.image.url }}" width="100">
+                <span>{{ image.image.url }}</span>
+            </div>
+        {% empty %}
+            <p>Нет изображений маршрута</p>
+        {% endfor %}
+
+        <h3>Waypoint Images:</h3>
+        {% for waypoint in route.waypoints.all %}
+            <h4>{{ waypoint.name }} ({{ waypoint.images.count }} images)</h4>
+            {% for image in waypoint.images.all %}
+                <img src="{{ image.image.url }}" width="100">
+            {% endfor %}
+        {% endfor %}
+
+        <h3>Gallery Images (get_gallery_images):</h3>
+        {% for image in route.get_gallery_images %}
+            <img src="{{ image.image.url }}" width="100">
+        {% empty %}
+            <p>Нет gallery images</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</body>
+</html>
